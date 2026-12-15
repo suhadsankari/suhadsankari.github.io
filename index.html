@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suhad Sankari | Trilingual Translator &amp; Interpreter (AR / TR / EN)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Playfair Display for editorial polish -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#09111e',
+              900: '#0f1c30',
+              800: '#172a46',
+              700: '#223b61',
+            },
+            gold: {
+              400: '#e2b857',
+              500: '#c99b3b',
+              600: '#a87d28',
+            },
+            ivory: '#faf8f5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar and smooth transitions */
+    body {
+      background-color: #faf8f5;
+      color: #1e293b;
+    }
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .sample-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sample-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-navy-900 selection:text-gold-400">
+
+  <!-- ========================================================= -->
+  <!-- STICKY NAVIGATION BAR                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand / Monogram -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-navy-800 transition">
+            SS
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-navy-900 text-lg leading-tight">Suhad Sankari</span>
+            <span class="block text-[11px] uppercase tracking-widest text-slate-500 font-medium">AR &bull; TR &bull; EN</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+          <a href="#about" class="hover:text-navy-900 transition" data-en="About & CV" data-tr="Hakkımda &amp; CV">About &amp; CV</a>
+          <a href="#services" class="hover:text-navy-900 transition" data-en="Services & ISO 17100" data-tr="Hizmetler &amp; ISO 17100">Services &amp; ISO 17100</a>
+          <a href="#portfolio" class="hover:text-navy-900 transition" data-en="Portfolio Samples" data-tr="Portfolyo Örnekleri">Portfolio Samples</a>
+          <a href="#tools" class="hover:text-navy-900 transition" data-en="CAT & Tech Stack" data-tr="CAT &amp; Araçlar">CAT &amp; Tech Stack</a>
+          <a href="#contact" class="hover:text-navy-900 transition" data-en="Contact" data-tr="İletişim">Contact</a>
+        </nav>
+
+        <!-- Language Switcher & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="inline-flex rounded-xl bg-slate-200/80 p-1" role="group" aria-label="Language Switcher">
+            <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white shadow-sm transition">
+              EN
+            </button>
+            <button id="btn-tr" onclick="setLanguage('tr')" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-navy-900 transition">
+              TR
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-200/70 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-ivory px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/60" data-en="About & CV" data-tr="Hakkımda &amp; CV">About &amp; CV</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/60" data-en="Services & ISO 17100" data-tr="Hizmetler &amp; ISO 17100">Services &amp; ISO 17100</a>
+      <a href="#portfolio" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/60" data-en="Portfolio Samples" data-tr="Portfolyo Örnekleri">Portfolio Samples</a>
+      <a href="#tools" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/60" data-en="CAT & Tech Stack" data-tr="CAT &amp; Araçlar">CAT &amp; Tech Stack</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/60" data-en="Contact & Quote" data-tr="İletişim &amp; Teklif">Contact &amp; Quote</a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 1. HERO SECTION (ANA SAYFA / MANŞET)                      -->
+  <!-- ========================================================= -->
+  <section id="home" class="relative overflow-hidden bg-navy-900 text-white py-16 sm:py-24 lg:py-28">
+    <!-- Subtle decorative background geometry -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-400 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-400 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-navy-700 text-gold-400 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-en="Available for Freelance Translation, MTPE &amp; Interpreting" data-tr="Serbest Çeviri, MTPE ve Sözlü Çeviri Projelerine Açık">
+              Available for Freelance Translation, MTPE &amp; Interpreting
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+            Suhad Sankari
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-medium text-gold-400 leading-snug"
+             data-en="Trilingual Translator (AR / TR / EN) &amp; Trade Fair / Conference Interpreter"
+             data-tr="Üç Dilli Çevirmen (AR / TR / EN) &amp; Uluslararası Fuar / Konferans Tercümanı">
+            Trilingual Translator (AR / TR / EN) &amp; Trade Fair / Conference Interpreter
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
+             data-en="Legal Translation | Localization &amp; MTPE | Terminology Management — Bridging Arabic, Turkish, and English with academic rigor, legal precision, and live international exhibition expertise."
+             data-tr="Hukuk Çevirisi | Yerelleştirme &amp; MTPE | Terminoloji Yönetimi — Arapça, Türkçe ve İngilizce arasında akademik titizlik, hukuki kesinlik ve uluslararası fuar tercümanlığı deneyimiyle köprü kuruyorum.">
+            Legal Translation | Localization &amp; MTPE | Terminology Management — Bridging Arabic, Turkish, and English with academic rigor, legal precision, and live international exhibition expertise.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm shadow-lg transition">
+              <span data-en="View Portfolio Samples" data-tr="Portfolyo Örneklerini İncele">View Portfolio Samples</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 font-semibold text-sm transition">
+              <span data-en="Request a Quote / Contact" data-tr="Teklif Al / İletişime Geç">Request a Quote / Contact</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Card: Quick Credentials Snapshot -->
+        <div class="lg:col-span-4">
+          <div class="bg-navy-800/80 border border-navy-700/80 rounded-2xl p-6 sm:p-7 shadow-xl space-y-5">
+            <div class="flex items-center gap-4 border-b border-navy-700 pb-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center font-serif font-bold text-2xl shadow">
+                SS
+              </div>
+              <div>
+                <h2 class="font-semibold text-white text-base" data-en="Professional Profile" data-tr="Mesleki Profil">Professional Profile</h2>
+                <p class="text-xs text-slate-300">İzmir, Türkiye &bull; Dokuz Eylül Univ.</p>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold mt-0.5">&#10003;</span>
+                <span data-en="Native Arabic &amp; Turkish; C2 Proficient English" data-tr="Ana Dil Arapça &amp; Türkçe; C2 Düzeyinde İngilizce">Native Arabic &amp; Turkish; C2 Proficient English</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold mt-0.5">&#10003;</span>
+                <span data-en="Legal Translation Internship at Baylan Hukuk Bürosu" data-tr="Baylan Hukuk Bürosu Hukuk Çevirisi Stajı">Legal Translation Internship at Baylan Hukuk Bürosu</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold mt-0.5">&#10003;</span>
+                <span data-en="7+ International Trade Fairs (Growtech, Marble İzmir, Bridal Week)" data-tr="7+ Uluslararası Fuar Tercümanlığı (Growtech, Marble İzmir, Bridal Week)">7+ International Trade Fairs (Growtech, Marble İzmir, Bridal Week)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold mt-0.5">&#10003;</span>
+                <span data-en="CAT Stack: Smartling, PhraseApp, Memsource, XTM" data-tr="CAT Araçları: Smartling, PhraseApp, Memsource, XTM">CAT Stack: Smartling, PhraseApp, Memsource, XTM</span>
+              </li>
+            </ul>
+
+            <div class="pt-2">
+              <button onclick="openCvModal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-gold-400 text-xs font-semibold uppercase tracking-wider border border-gold-400/30 transition">
+                <span data-en="Open Full CV &amp; Timeline" data-tr="Tam Özgeçmiş &amp; Deneyim Zaman Çizelgesi">Open Full CV &amp; Timeline</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. ABOUT ME & CV SUMMARY (HAKKIMDA)                       -->
+  <!-- ========================================================= -->
+  <section id="about" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-gold-600" data-en="01 / About Me &amp; Academic Background" data-tr="01 / Hakkımda &amp; Akademik Geçmiş">01 / About Me &amp; Academic Background</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2" data-en="Precision Across Cultures, Law &amp; Live Commerce" data-tr="Kültürler, Hukuk ve Uluslararası Ticaret Arasında Kesinlik">
+        Precision Across Cultures, Law &amp; Live Commerce
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left 7 Cols: Narrative Bio + Academic & Internship Highlights -->
+      <div class="lg:col-span-7 space-y-5 text-slate-700 leading-relaxed text-base">
+        <p data-en="I am a Translation and Interpretation undergraduate at Dokuz Eylül University in İzmir (2023–Present), specializing in trilingual written translation, localization, and consecutive interpreting across Arabic, Turkish, and English. Raised as a native speaker of both Arabic and Turkish and operating at C2 proficiency in English, I approach every text not merely as a linguistic transfer, but as a high-stakes communicative act requiring cultural and domain accuracy."
+           data-tr="İzmir Dokuz Eylül Üniversitesi Mütercim ve Tercümanlık lisans öğrencisi (2023–Devam) olarak Arapça, Türkçe ve İngilizce dillerinde üç dilli yazılı çeviri, yerelleştirme ve ardıl sözlü çeviri alanlarında uzmanlaşıyorum. Hem Arapça hem de Türkçeyi ana dil düzeyinde konuşan ve C2 seviyesinde İngilizce yetkinliğine sahip bir çevirmen olarak her metni yalnızca dilsel bir aktarım değil, kültürel ve alana özgü kesinlik gerektiren profesyonel bir iletişim süreci olarak ele alıyorum.">
+          I am a Translation and Interpretation undergraduate at Dokuz Eylül University in İzmir (2023–Present), specializing in trilingual written translation, localization, and consecutive interpreting across Arabic, Turkish, and English. Raised as a native speaker of both Arabic and Turkish and operating at C2 proficiency in English, I approach every text not merely as a linguistic transfer, but as a high-stakes communicative act requiring cultural and domain accuracy.
+        </p>
+
+        <p data-en="My practical foundation combines specialized legal translation with fast-paced commercial interpreting. During my legal translation internship at Baylan Hukuk Bürosu in Istanbul (July 2026), I worked with binding legal terminology, contractual structures, and institutional compliance. In parallel, I have served as an on-site consecutive interpreter at flagship international exhibitions across Türkiye—including Growtech Antalya (2023 &amp; 2024), Marble İzmir Fair (2025 &amp; 2026), IF Wedding Fashion İzmir (2026), and İzmir Bridal Week (2026)—facilitating B2B negotiations between international buyers and Turkish exhibitors."
+           data-tr="Uygulamalı deneyimim, uzmanlık gerektiren hukuk çevirisini dinamik ticari sözlü çeviri tecrübesiyle birleştirmektedir. İstanbul'daki Baylan Hukuk Bürosu'nda gerçekleştirdiğim hukuk çevirisi stajında (Temmuz 2026) bağlayıcı hukuki terminoloji, sözleşme yapıları ve kurumsal uyumluluk metinleri üzerine çalıştım. Buna paralel olarak Growtech Antalya (2023 &amp; 2024), Marble İzmir Fuarı (2025 &amp; 2026), IF Wedding Fashion İzmir (2026) ve İzmir Bridal Week (2026) dahil olmak üzere Türkiye'nin önde gelen uluslararası fuarlarında ardıl tercüman olarak görev alarak uluslararası alıcılar ile Türk katılımcılar arasındaki B2B görüşmelere aracılık ettim.">
+          My practical foundation combines specialized legal translation with fast-paced commercial interpreting. During my legal translation internship at Baylan Hukuk Bürosu in Istanbul (July 2026), I worked with binding legal terminology, contractual structures, and institutional compliance. In parallel, I have served as an on-site consecutive interpreter at flagship international exhibitions across Türkiye—including Growtech Antalya (2023 &amp; 2024), Marble İzmir Fair (2025 &amp; 2026), IF Wedding Fashion İzmir (2026), and İzmir Bridal Week (2026)—facilitating B2B negotiations between international buyers and Turkish exhibitors.
+        </p>
+
+        <p data-en="Alongside my translation and interpreting assignments, I teach English part-time at AKD in İzmir (2024–Present) and actively engage with academic translation scholarship, including participation in the 2026 Dokuz Eylül University Graduate Conference on Translation Studies. My working philosophy centers on strict confidentiality, ISO 17100-aligned quality assurance, and modern CAT-supported terminology consistency."
+           data-tr="Çeviri ve tercümanlık çalışmalarımın yanı sıra İzmir AKD bünyesinde yarı zamanlı İngilizce öğretmenliği yapmakta (2024–Devam) ve 2026 Dokuz Eylül Üniversitesi Çeviribilim Lisansüstü Konferansı katılımım başta olmak üzere akademik çeviribilim etkinliklerini yakından takip etmekteyim. Çalışma ilkelerim; katı gizlilik (NDA) etiği, ISO 17100 uyumlu kalite güvencesi ve modern CAT araçlarıyla desteklenen terminoloji tutarlılığı üzerine kuruludur.">
+          Alongside my translation and interpreting assignments, I teach English part-time at AKD in İzmir (2024–Present) and actively engage with academic translation scholarship, including participation in the 2026 Dokuz Eylül University Graduate Conference on Translation Studies. My working philosophy centers on strict confidentiality, ISO 17100-aligned quality assurance, and modern CAT-supported terminology consistency.
+        </p>
+
+        <!-- Action bar for CV inspection -->
+        <div class="pt-3 flex flex-wrap gap-3">
+          <button onclick="openCvModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span data-en="Inspect Interactive CV &amp; Internship Record" data-tr="Etkileşimli Özgeçmiş ve Staj Kaydını Görüntüle">Inspect Interactive CV &amp; Internship Record</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Visual Language Matrix Card -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="font-serif font-bold text-xl text-navy-900" data-en="Language Proficiency Matrix" data-tr="Dil Yetkinlik Matrisi">Language Proficiency Matrix</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-en="CEFR &amp; Mother Tongue Classification" data-tr="CEFR &amp; Ana Dil Sınıflandırması">CEFR &amp; Mother Tongue Classification</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-navy-900/5 text-navy-900 text-xs font-semibold">5 Languages</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Arabic -->
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span class="text-navy-900" data-en="Arabic (Mother Tongue)" data-tr="Arapça (Ana Dil)">Arabic (Mother Tongue)</span>
+              <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-xs">Native / A1-C2</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-navy-900 rounded-full w-full"></div>
+            </div>
+          </div>
+
+          <!-- Turkish -->
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span class="text-navy-900" data-en="Turkish (Mother Tongue)" data-tr="Türkçe (Ana Dil)">Turkish (Mother Tongue)</span>
+              <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-xs">Native / A1-C2</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-navy-900 rounded-full w-full"></div>
+            </div>
+          </div>
+
+          <!-- English -->
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span class="text-navy-900" data-en="English (Proficient User)" data-tr="İngilizce (Yetkin Kullanıcı)">English (Proficient User)</span>
+              <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md text-xs font-bold">CEFR C2</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gold-500 rounded-full w-[96%]"></div>
+            </div>
+          </div>
+
+          <!-- Russian -->
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1.5">
+              <span class="text-slate-700" data-en="Russian (Basic User)" data-tr="Rusça (Temel Kullanıcı)">Russian (Basic User)</span>
+              <span class="text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md text-xs">CEFR A2</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-slate-400 rounded-full w-[35%]"></div>
+            </div>
+          </div>
+
+          <!-- French -->
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1.5">
+              <span class="text-slate-700" data-en="French (Basic User)" data-tr="Fransızca (Temel Kullanıcı)">French (Basic User)</span>
+              <span class="text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md text-xs">CEFR A1</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-slate-400 rounded-full w-[20%]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Pairs Box -->
+        <div class="bg-ivory rounded-xl p-4 border border-slate-200/80">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-en="Primary Working Combinations" data-tr="Birincil Çalışma Dil Çiftleri">Primary Working Combinations</p>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold text-navy-900">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">EN &harr; TR</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">EN &harr; AR</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">AR &harr; TR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. SERVICES & ISO 17100 WORKFLOW (HİZMETLER)              -->
+  <!-- ========================================================= -->
+  <section id="services" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600" data-en="02 / Services &amp; Quality Assurance" data-tr="02 / Hizmetler &amp; Kalite Güvencesi">02 / Services &amp; Quality Assurance</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2" data-en="Specialized Language Services &amp; ISO 17100 Workflow" data-tr="Uzmanlaşmış Dil Hizmetleri ve ISO 17100 İş Akışı">
+          Specialized Language Services &amp; ISO 17100 Workflow
+        </h2>
+      </div>
+
+      <!-- 4 Service Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <!-- Service 1 -->
+        <div class="rounded-2xl bg-ivory border border-slate-200/90 p-6 flex flex-col justify-between hover:border-gold-500/60 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-navy-900 mb-2" data-en="Written Translation &amp; Localization" data-tr="Yazılı Çeviri &amp; Yerelleştirme">Written Translation &amp; Localization</h3>
+            <p class="text-sm text-slate-600 leading-relaxed" data-en="Culturally adapted translation across Arabic, Turkish, and English for websites, corporate communications, and UI strings." data-tr="Web siteleri, kurumsal iletişim metinleri ve kullanıcı arayüzü dizeleri için Arapça, Türkçe ve İngilizce dillerinde kültürel uyumlu çeviri.">
+              Culturally adapted translation across Arabic, Turkish, and English for websites, corporate communications, and UI strings.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-semibold text-navy-800">AR &bull; TR &bull; EN</div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="rounded-2xl bg-ivory border border-slate-200/90 p-6 flex flex-col justify-between hover:border-gold-500/60 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-navy-900 mb-2" data-en="Legal &amp; Commercial Translation" data-tr="Hukuki &amp; Ticari Çeviri">Legal &amp; Commercial Translation</h3>
+            <p class="text-sm text-slate-600 leading-relaxed" data-en="Contracts, NDAs, powers of attorney, corporate bylaws, and international trade documentation informed by law firm internship training." data-tr="Hukuk bürosu staj deneyimiyle desteklenen sözleşmeler, gizlilik anlaşmaları (NDA), vekaletnameler ve uluslararası ticaret belgeleri çevirisi.">
+              Contracts, NDAs, powers of attorney, corporate bylaws, and international trade documentation informed by law firm internship training.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-semibold text-navy-800">Contracts &bull; NDAs &bull; Trade</div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="rounded-2xl bg-ivory border border-slate-200/90 p-6 flex flex-col justify-between hover:border-gold-500/60 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-navy-900 mb-2" data-en="MTPE &amp; Proofreading (TEP)" data-tr="MTPE &amp; Son Okuma (TEP)">MTPE &amp; Proofreading (TEP)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed" data-en="Light and full Machine Translation Post-Editing, bilingual revision, and terminology verification to elevate raw MT output to publication quality." data-tr="Ham makine çevirisi çıktısını yayın kalitesine taşıyan hafif ve tam kapsamlı MTPE, iki dilli revizyon ve terminoloji doğrulaması.">
+              Light and full Machine Translation Post-Editing, bilingual revision, and terminology verification to elevate raw MT output to publication quality.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-semibold text-navy-800">TEP &bull; Light &amp; Full MTPE</div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="rounded-2xl bg-ivory border border-slate-200/90 p-6 flex flex-col justify-between hover:border-gold-500/60 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-navy-900 mb-2" data-en="Consecutive &amp; Liaison Interpreting" data-tr="Ardıl &amp; Eşlik Tercümanlığı">Consecutive &amp; Liaison Interpreting</h3>
+            <p class="text-sm text-slate-600 leading-relaxed" data-en="Proven live interpreting at international trade fairs, B2B matchmaking sessions, and sector exhibitions across İzmir and Antalya." data-tr="İzmir ve Antalya'daki uluslararası ihtisas fuarları, B2B ikili iş görüşmeleri ve sektörel organizasyonlarda kanıtlanmış sözlü çeviri desteği.">
+              Proven live interpreting at international trade fairs, B2B matchmaking sessions, and sector exhibitions across İzmir and Antalya.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 text-xs font-semibold text-navy-800">Exhibitions &bull; B2B Meetings</div>
+        </div>
+      </div>
+
+      <!-- Visual 4-Step ISO 17100 Quality Assurance Workflow -->
+      <div class="rounded-3xl bg-navy-900 text-white p-7 sm:p-10 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-navy-800 pb-6 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">
+              ISO 17100 Standard Aligned
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold" data-en="4-Step Quality Assurance Workflow" data-tr="4 Adımlı Kalite Güvence İş Akışı">
+              4-Step Quality Assurance Workflow
+            </h3>
+          </div>
+          <p class="text-sm text-slate-300 max-w-md" data-en="Every translation project follows structured pre-production, linguistic transfer, and QA checkpoints." data-tr="Her çeviri projesi yapılandırılmış ön hazırlık, dilsel aktarım ve kalite kontrol adımlarından geçer.">
+            Every translation project follows structured pre-production, linguistic transfer, and QA checkpoints.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="relative bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center mb-3">01</div>
+            <h4 class="font-semibold text-base text-white mb-1.5" data-en="Source Analysis &amp; Terminology" data-tr="Kaynak Analizi &amp; Terminoloji">Source Analysis &amp; Terminology</h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-en="Domain assessment, register mapping, and glossary/termbase extraction before translation begins." data-tr="Çeviriye başlamadan önce alan analizi, üslup belirleme ve terim bankası (termbase) çıkarımı.">
+              Domain assessment, register mapping, and glossary/termbase extraction before translation begins.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center mb-3">02</div>
+            <h4 class="font-semibold text-base text-white mb-1.5" data-en="CAT-Assisted Translation" data-tr="CAT Destekli Çeviri">CAT-Assisted Translation</h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-en="Contextual translation using Translation Memory (TM) and termbases in Memsource, Smartling, or XTM." data-tr="Memsource, Smartling veya XTM ortamında Çeviri Belleği (TM) ve terim listeleriyle bağlamsal çeviri.">
+              Contextual translation using Translation Memory (TM) and termbases in Memsource, Smartling, or XTM.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center mb-3">03</div>
+            <h4 class="font-semibold text-base text-white mb-1.5" data-en="Bilingual Revision &amp; Editing" data-tr="İki Dilli Revizyon &amp; Düzelti">Bilingual Revision &amp; Editing</h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-en="Segment-by-segment comparison against source text for semantic accuracy, legal validity, and natural fluency." data-tr="Anlamsal doğruluk, hukuki geçerlilik ve doğal akıcılık için kaynak metinle segment bazlı karşılaştırma.">
+              Segment-by-segment comparison against source text for semantic accuracy, legal validity, and natural fluency.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center mb-3">04</div>
+            <h4 class="font-semibold text-base text-white mb-1.5" data-en="Final QA &amp; Delivery" data-tr="Nihai Kalite Kontrol &amp; Teslimat">Final QA &amp; Delivery</h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-en="Automated QA checks for numbers, tags, punctuation, and layout formatting prior to on-time delivery." data-tr="Zamanında teslimat öncesinde sayılar, etiketler, noktalama ve sayfa düzeni için otomatik kalite kontrolü.">
+              Automated QA checks for numbers, tags, punctuation, and layout formatting prior to on-time delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. PORTFOLIO & ANONYMIZED SAMPLES (PORTFOLYO)             -->
+  <!-- ========================================================= -->
+  <section id="portfolio" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600" data-en="03 / Portfolio &amp; Translation Samples" data-tr="03 / Portfolyo &amp; Çeviri Örnekleri">03 / Portfolio &amp; Translation Samples</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2" data-en="Anonymized Bilingual &amp; Trilingual Samples" data-tr="Anonimleştirilmiş İki ve Üç Dilli Çeviri Örnekleri">
+          Anonymized Bilingual &amp; Trilingual Samples
+        </h2>
+        <p class="text-sm text-slate-600 mt-2" data-en="All samples below use open-source or fully anonymized texts in strict compliance with client NDA and copyright standards." data-tr="Aşağıdaki tüm örnekler, müşteri gizliliği (NDA) ve telif hakları kurallarına tam uyum içinde açık kaynaklı veya anonimleştirilmiş metinlerden oluşturulmuştur.">
+          All samples below use open-source or fully anonymized texts in strict compliance with client NDA and copyright standards.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl self-start">
+        <button onclick="filterSamples('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white shadow-sm transition">
+          <span data-en="All Samples (2)" data-tr="Tüm Örnekler (2)">All Samples (2)</span>
+        </button>
+        <button onclick="filterSamples('medical')" id="filter-medical" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-navy-900 transition">
+          <span data-en="Medical / Press (EN &rarr; TR)" data-tr="Sağlık / Basın (EN &rarr; TR)">Medical / Press (EN &rarr; TR)</span>
+        </button>
+        <button onclick="filterSamples('legal')" id="filter-legal" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-navy-900 transition">
+          <span data-en="Legal Domain (EN &rarr; TR)" data-tr="Hukuk Alanı (EN &rarr; TR)">Legal Domain (EN &rarr; TR)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Samples Container -->
+    <div class="space-y-10">
+
+      <!-- SAMPLE 1: FULL MEDICAL / HEALTH TOURISM PRESS ARTICLE (EN -> TR) -->
+      <article data-category="medical" class="sample-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- Sample Header -->
+        <div class="bg-navy-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-teal-400 text-navy-950 text-xs font-bold uppercase">Sample 01 &bull; Medical / Press</span>
+            <h3 class="font-serif font-bold text-lg sm:text-xl" data-en="Health Tourism: Dental Expert Explains Why 'Turkey Teeth' Can Be a Costly Mistake (EN &rarr; TR)" data-tr="Sağlık Turizmi: Diş Uzmanı Türkiye Dişlerinin Neden Pahalı Bir Hata Olabileceğini Açıklıyor (EN &rarr; TR)">
+              Health Tourism: Dental Expert Explains Why "Turkey Teeth" Can Be a Costly Mistake (EN &rarr; TR)
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium border border-emerald-400/30">
+            &#128240; <span data-en="Full Press Translation &bull; EN &rarr; TR" data-tr="Tam Basın Metni Çevirisi &bull; EN &rarr; TR">Full Press Translation &bull; EN &rarr; TR</span>
+          </span>
+        </div>
+
+        <!-- Side-by-Side Complete Source & Target -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Complete English Source Text -->
+          <div class="p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Source Text (English)</span>
+              <span class="text-xs font-medium text-slate-500">Medical Journalism / Press</span>
+            </div>
+            <div class="text-sm text-slate-800 leading-relaxed bg-ivory p-5 rounded-2xl border border-slate-200/70 space-y-3.5 max-h-[34rem] overflow-y-auto">
+              <h4 class="font-serif font-bold text-base text-navy-900">
+                Health tourism: Dental expert explains why "<mark class="bg-teal-100 px-1 rounded">Turkey teeth</mark>" could be a costly mistake
+              </h4>
+              <p>
+                While it may seem like an attractive way to save money, getting dental treatment abroad carries certain risks that can lead to long-term dental problems.
+              </p>
+              <p>
+                An increasing number of patients from the UK, Ireland, and other European countries are travelling to Türkiye for affordable dental procedures.
+              </p>
+              <p>
+                This growing medical tourism trend has become known as "<mark class="bg-teal-100 px-1 rounded">Turkey teeth</mark>."
+              </p>
+              <p>
+                Dr. Alex Foo, a dentist at Aria Dental, wants prospective patients to be better informed about the dangers involved.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">How did "Turkey teeth" become a popular travel trend?</h5>
+              <p>
+                Many Turkish dental clinics offer enticing packages combining cheap flights, hotel stays, and dental treatments at a fraction of the cost compared to the UK and other European countries.
+              </p>
+              <p>
+                However, Foo advises caution, warning that what initially appears to be a good deal can end up costing far more in the long run.
+              </p>
+              <p>
+                "Not all Turkish dentists are bad; it is just that those specifically targeting UK and Irish patients tend to use aggressive treatment techniques," says Foo.
+              </p>
+              <p>
+                "In most cases, they perform procedures such as <mark class="bg-teal-100 px-1 rounded">excessive drilling</mark> that can cause significant damage to your teeth."
+              </p>
+              <p>
+                Over-filing or drilling teeth down to prepare them for <mark class="bg-teal-100 px-1 rounded">crowns or veneers</mark> can lead to nerve damage, leave patients in severe pain, or require further interventions such as <mark class="bg-teal-100 px-1 rounded">root canals</mark>.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">Your medical care ends with your flight home</h5>
+              <p>
+                Patients who undergo dental work in Türkiye often return home with complications requiring urgent intervention.
+              </p>
+              <p>
+                "We have seen patients with crowns or bridges that loosen or fall out shortly after returning. In some cases, the <mark class="bg-teal-100 px-1 rounded">adhesives or cements</mark> used are substandard, leading to a higher likelihood of failure," says Foo.
+              </p>
+              <p>
+                The issue with getting treatment abroad is the difficulty of receiving <mark class="bg-teal-100 px-1 rounded">follow-up care</mark> once you return home.
+              </p>
+              <p>
+                Local dentists are often reluctant to carry out repairs due to legal liability risks, leaving patients stranded with subpar dental work.
+              </p>
+              <p>
+                Therefore, although upfront prices in Türkiye may look cheaper, Foo stresses that patients frequently face much higher long-term expenses due to the need for repairs and replacements.
+              </p>
+              <p>
+                In worst-case scenarios, some patients have returned with infections capable of destroying the underlying bone, making <mark class="bg-teal-100 px-1 rounded">dental implants</mark> impossible.
+              </p>
+              <p>
+                "In some instances, patients may even end up needing <mark class="bg-teal-100 px-1 rounded">dentures</mark> because of the extent of the damage," Foo added.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">"Turkey teeth": Is it worth the risk?</h5>
+              <p>
+                Foo advises anyone considering dental treatment abroad to carefully research the risks and weigh the quality of care. "The initial savings may be tempting, but the risks of poor workmanship, complications, and lack of follow-up care far outweigh the short-term financial benefits," he added.
+              </p>
+              <p>
+                "It is always worth consulting a reputable local dentist to explore safer and more reliable options."
+              </p>
+            </div>
+          </div>
+
+          <!-- Complete Turkish Target Text (from basın metinleri 3 türkçe .pdf) -->
+          <div class="p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Target Translation (Turkish)</span>
+              <span class="text-xs font-medium text-slate-500">Basın Metni &bull; Tam Metin</span>
+            </div>
+            <div class="text-sm text-slate-800 leading-relaxed bg-ivory p-5 rounded-2xl border border-slate-200/70 space-y-3.5 max-h-[34rem] overflow-y-auto">
+              <h4 class="font-serif font-bold text-base text-navy-900">
+                Sağlık turizmi: Diş uzmanı "<mark class="bg-teal-100 px-1 rounded">Türkiye dişlerinin</mark>" neden pahalı bir hata olabileceğini açıklıyor
+              </h4>
+              <p>
+                Paradan tasarruf edebilmek için cazip bir yol gibi görünse de, yurt dışında tedavi olmak uzun süren diş sorunlarına yol açabilecek bazı riskler içerir.
+              </p>
+              <p>
+                İngiltere, İrlanda ve diğer Avrupa ülkelerinden artan sayıda hasta, uygun fiyatlı diş prosedürleri için Türkiye'ye geliyor.
+              </p>
+              <p>
+                Büyüyen bu medikal turizm trendi "<mark class="bg-teal-100 px-1 rounded">Türkiye dişleri</mark>" olarak bilinmektedir.
+              </p>
+              <p>
+                Aria Dental'de görev yapan Dr. Alex Foo, hastaların bu tehlikeler konusunda daha bilinçli olmalarını istiyor.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">"Türkiye dişleri" nasıl popüler bir seyahat trendi oldu?</h5>
+              <p>
+                Birçok Türk diş kliniği, İngiltere ve diğer Avrupa ülkelerine kıyasla çok daha düşük maliyetlerle ucuz uçuşlar, otel konaklamaları ve diş tedavilerini bir arada kapsayan cazip paketler sunmaktadır.
+              </p>
+              <p>
+                Ancak Foo, başta iyi bir anlaşma gibi duran bu sürecin uzun vadede daha pahalıya mal olabileceği uyarısında bulunarak dikkatli olunmasını tavsiye ediyor.
+              </p>
+              <p>
+                "Tüm Türk diş hekimleri kötü değildir; sadece özellikle İngiltere ve İrlandalı hastaları hedefleyenler agresif tedavi teknikleri kullanma eğilimindedir" diyor Foo.
+              </p>
+              <p>
+                "Çoğu durumda, dişlerinize önemli ölçüde zarar verebilecek <mark class="bg-teal-100 px-1 rounded">aşırı delme</mark> gibi prosedürler uyguluyorlar."
+              </p>
+              <p>
+                Dişleri <mark class="bg-teal-100 px-1 rounded">kronlara veya kaplamaya</mark> hazırlamak için aşırı delmek sinir hasarına yol açabilir, hastaları ağrı içinde bırakabilir veya <mark class="bg-teal-100 px-1 rounded">kök kanalları</mark> gibi daha ileri tedaviler gerektirebilir.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">Tıbbi tedaviniz eve dönüş uçağınızla birlikte sona erer</h5>
+              <p>
+                Türkiye'de diş tedavisi gören hastalar genellikle acil müdahale gerektiren sorunlarla evlerine dönüyor.
+              </p>
+              <p>
+                "Geri döndükten kısa bir süre sonra gevşeyen veya düşen kronları ya da köprüleri olan hastalar gördük. Bazı durumlarda, kullanılan <mark class="bg-teal-100 px-1 rounded">yapıştırıcılar veya simanlar</mark> standartların altındadır ve bu da daha yüksek bir başarısızlık olasılığına yol açar" diyor Foo.
+              </p>
+              <p>
+                Yurt dışında tedavi yaptırmakla ilgili temel sorun, eve döndükten sonra <mark class="bg-teal-100 px-1 rounded">takip bakımı</mark> almanın zorluğudur.
+              </p>
+              <p>
+                Yerel diş hekimleri, yasal sorumluluk riskleri nedeniyle genellikle onarım yapmakta isteksiz davranmakta ve hastaları standart altı diş işlemleriyle baş başa bırakmaktadır.
+              </p>
+              <p>
+                Dolayısıyla Türkiye'de başlangıç maliyetleri daha ucuz görünse de Foo, hastaların onarım ve değiştirme ihtiyacı nedeniyle genellikle daha yüksek uzun vadeli maliyetlerle karşılaştığını vurguluyor.
+              </p>
+              <p>
+                En kötü senaryolarda, bazı hastalar altta yatan kemiği tahrip ederek <mark class="bg-teal-100 px-1 rounded">diş implantlarını</mark> imkânsız hale getirebilen enfeksiyonlarla geri dönmüştür.
+              </p>
+              <p>
+                "Bazı durumlarda hastalar, oluşan hasar nedeniyle <mark class="bg-teal-100 px-1 rounded">protezlere</mark> bile ihtiyaç duyabilir" diye ekledi Foo.
+              </p>
+
+              <h5 class="font-bold text-navy-900 pt-1">"Türkiye dişleri": Riske değer mi?</h5>
+              <p>
+                Foo, yurt dışında diş tedavisi olmayı düşünen herkesi riskleri dikkatlice araştırmaya ve bakımın kalitesini göz önünde bulundurmaya tavsiye ediyor. "Tasarruf ilk başta cazip olabilir; ancak kötü işçilik, komplikasyonlar ve takip bakımı eksikliği riskleri, kısa vadeli mali faydalardan çok daha ağır basmaktadır" diye ekledi.
+              </p>
+              <p>
+                "Daha güvenli ve daha güvenilir seçenekleri bulabilmek için her zaman tanınmış bir yerel diş hekimine danışmaya değerdir."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminology & Medical Press Translation Notes -->
+        <div class="bg-slate-50 border-t border-slate-200/90 px-6 py-5">
+          <button onclick="toggleNotes('notes-1')" class="flex items-center justify-between w-full text-left">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              <span data-en="Dental &amp; Health Tourism Terminology Notes (Click to Toggle)" data-tr="Diş Hekimliği ve Sağlık Turizmi Terminoloji Notları (Aç/Kapat)">Dental &amp; Health Tourism Terminology Notes (Click to Toggle)</span>
+            </span>
+            <span id="notes-1-icon" class="text-xs font-semibold text-gold-600">Hide &minus;</span>
+          </button>
+
+          <div id="notes-1" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">"Turkey teeth" &rarr; "Türkiye dişleri"</p>
+              <p class="text-slate-600 mt-1" data-en="Preserved in quotation marks as a media-coined cultural/medical tourism phrase rather than altering the journalistic framing." data-tr="Medyada yerleşmiş bir sağlık turizmi kavramı olduğu için gazetecilik üslubunu korumak amacıyla tırnak içinde birebir aktarılmıştır.">
+                Preserved in quotation marks as a media-coined cultural/medical tourism phrase rather than altering the journalistic framing.
+              </p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">Crowns, Veneers &amp; Root Canals &rarr; Kronlar, Kaplamalar &amp; Kök Kanalları</p>
+              <p class="text-slate-600 mt-1" data-en="Rendered with standard Turkish prosthodontic and endodontic terminology ('kron', 'kaplama', 'kök kanalı', 'protez') for clinical accuracy." data-tr="Klinik doğruluğu sağlamak amacıyla Türk diş hekimliği literatüründe yerleşik protetik ve endodontik terimler ('kron', 'kaplama', 'kök kanalı', 'protez') kullanılmıştır.">
+                Rendered with standard Turkish prosthodontic and endodontic terminology ('kron', 'kaplama', 'kök kanalı', 'protez') for clinical accuracy.
+              </p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">Follow-up Care &amp; Adhesives/Cements &rarr; Takip Bakımı &amp; Yapıştırıcılar/Simanlar</p>
+              <p class="text-slate-600 mt-1" data-en="Maintains accessible journalistic readability while pairing general terms ('yapıştırıcılar') with clinical dental cement terminology ('simanlar')." data-tr="Basın dilinin akıcılığını korurken genel ifadeyi ('yapıştırıcılar') klinik diş hekimliği terimiyle ('simanlar') dengelemektedir.">
+                Maintains accessible journalistic readability while pairing general terms ('yapıştırıcılar') with clinical dental cement terminology ('simanlar').
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE 2: LEGAL DOMAIN (EN -> TR) -->
+      <article data-category="legal" class="sample-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- Sample Header -->
+        <div class="bg-navy-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold uppercase">Sample 02 &bull; Legal</span>
+            <h3 class="font-serif font-bold text-lg sm:text-xl" data-en="Confidentiality &amp; Indemnification Clause (EN &rarr; TR)" data-tr="Gizlilik ve Tazminat Hükmü (EN &rarr; TR)">
+              Confidentiality &amp; Indemnification Clause (EN &rarr; TR)
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium border border-emerald-400/30">
+            &#128274; <span data-en="NDA Compliant &bull; Anonymized" data-tr="NDA Uyumlu &bull; Anonimleştirilmiş">NDA Compliant &bull; Anonymized</span>
+          </span>
+        </div>
+
+        <!-- Side-by-Side Source & Target -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Source Text -->
+          <div class="p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Source Text (English)</span>
+              <span class="text-xs font-medium text-slate-500">Contractual Clause</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-normal bg-ivory p-4 rounded-2xl border border-slate-200/70">
+              "<strong>7.2 Non-Disclosure and Indemnification.</strong> The Receiving Party shall hold all <mark class="bg-amber-100 px-1 rounded">Confidential Information</mark> in strict confidence and shall not disclose such information to any third party without the prior written consent of the Disclosing Party. The Receiving Party agrees to <mark class="bg-amber-100 px-1 rounded">indemnify and hold harmless</mark> the Disclosing Party against any direct losses arising from a breach of this Clause, subject to the <mark class="bg-amber-100 px-1 rounded">governing law</mark> of the Republic of Türkiye."
+            </p>
+          </div>
+
+          <!-- Target Text -->
+          <div class="p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Target Translation (Turkish)</span>
+              <span class="text-xs font-medium text-slate-500">Legal Register</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-normal bg-ivory p-4 rounded-2xl border border-slate-200/70">
+              "<strong>7.2 Gizlilik Yükümlülüğü ve Tazminat.</strong> Bilgi Alan Taraf, tüm <mark class="bg-amber-100 px-1 rounded">Gizli Bilgileri</mark> kesin bir gizlilik içinde saklayacak ve Bilgi Veren Tarafın önceden yazılı onayı olmaksızın söz konusu bilgileri hiçbir üçüncü tarafa açıklamayacaktır. Bilgi Alan Taraf, işbu Maddenin ihlalinden doğabilecek doğrudan zararlara karşı, Türkiye Cumhuriyeti'nin <mark class="bg-amber-100 px-1 rounded">uygulanacak hukukuna</mark> tabi olmak kaydıyla, Bilgi Veren Tarafı <mark class="bg-amber-100 px-1 rounded">tazmin etmeyi ve ari kılmayı</mark> kabul eder."
+            </p>
+          </div>
+        </div>
+
+        <!-- Terminology & Translation Strategy Notes -->
+        <div class="bg-slate-50 border-t border-slate-200/90 px-6 py-5">
+          <button onclick="toggleNotes('notes-2')" class="flex items-center justify-between w-full text-left">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              <span data-en="Terminology &amp; Legal Equivalence Notes (Click to Toggle)" data-tr="Terminoloji ve Hukuki Eşdeğerlik Notları (Aç/Kapat)">Terminology &amp; Legal Equivalence Notes (Click to Toggle)</span>
+            </span>
+            <span id="notes-2-icon" class="text-xs font-semibold text-gold-600">Hide &minus;</span>
+          </button>
+
+          <div id="notes-2" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">Confidential Information &rarr; Gizli Bilgi</p>
+              <p class="text-slate-600 mt-1" data-en="Capitalized as a defined contract term in both source and target texts to preserve binding legal reference." data-tr="Bağlayıcı sözleşme tanımını korumak amacıyla hem kaynak hem hedef metinde büyük harfle tanımlı terim olarak aktarılmıştır.">
+                Capitalized as a defined contract term in both source and target texts to preserve binding legal reference.
+              </p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">Indemnify and hold harmless &rarr; Tazmin etmek ve ari kılmak</p>
+              <p class="text-slate-600 mt-1" data-en="Standard Turkish commercial law doublet capturing both financial compensation and exemption from liability." data-tr="Hem maddi tazmini hem de sorumluluktan muaf tutmayı karşılayan yerleşik Türk ticaret hukuku ikilemesi tercih edilmiştir.">
+                Standard Turkish commercial law doublet capturing both financial compensation and exemption from liability.
+              </p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-navy-900">Governing Law &rarr; Uygulanacak Hukuk</p>
+              <p class="text-slate-600 mt-1" data-en="Preferred over literal 'yönetici kanun' in accordance with Turkish Code of Obligations and international contract conventions." data-tr="Türk Borçlar Kanunu ve uluslararası sözleşme teamüllerine uygun olarak birebir çeviri yerine yerleşik hukuk terimi kullanılmıştır.">
+                Preferred over literal 'yönetici kanun' in accordance with Turkish Code of Obligations and international contract conventions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. TECHNOLOGY & CAT TOOLS (TEKNOLOJİ VE ARAÇLAR)          -->
+  <!-- ========================================================= -->
+  <section id="tools" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600" data-en="04 / Translation Technology &amp; CAT Stack" data-tr="04 / Çeviri Teknolojileri &amp; CAT Araçları">04 / Translation Technology &amp; CAT Stack</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2" data-en="CAT Platforms, Localization Suites &amp; Productivity Tools" data-tr="CAT Platformları, Yerelleştirme Yazılımları ve Ofis Araçları">
+          CAT Platforms, Localization Suites &amp; Productivity Tools
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Smartling -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">SM</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">Smartling</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Cloud localization, visual context preview &amp; string management." data-tr="Bulut tabanlı yerelleştirme, görsel bağlam önizleme ve dize yönetimi.">Cloud localization, visual context preview &amp; string management.</p>
+          </div>
+        </div>
+
+        <!-- PhraseApp -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">PA</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">PhraseApp</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Software &amp; web localization workflows, JSON/XML tag integrity." data-tr="Yazılım ve web yerelleştirme iş akışları, JSON/XML etiket bütünlüğü.">Software &amp; web localization workflows, JSON/XML tag integrity.</p>
+          </div>
+        </div>
+
+        <!-- Memsource (Phrase TMS) -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">MS</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">Memsource (Phrase)</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="TM leverage, termbase enforcement, MTPE &amp; built-in QA checks." data-tr="Çeviri belleği (TM) kullanımı, terim bankası denetimi, MTPE ve kalite kontrol.">TM leverage, termbase enforcement, MTPE &amp; built-in QA checks.</p>
+          </div>
+        </div>
+
+        <!-- XTM Cloud -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-slate-800 text-gold-400 font-bold flex items-center justify-center shrink-0 text-sm">XTM</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">XTM Cloud</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Enterprise translation management, terminology &amp; bilingual revision." data-tr="Kurumsal çeviri yönetimi, terminoloji ve iki dilli revizyon süreçleri.">Enterprise translation management, terminology &amp; bilingual revision.</p>
+          </div>
+        </div>
+
+        <!-- Translation Workspace -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">TW</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">Translation Workspace</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Live cloud TM sharing, glossary synchronization &amp; batch QA." data-tr="Canlı bulut çeviri belleği paylaşımı, sözlük senkronizasyonu ve toplu QA.">Live cloud TM sharing, glossary synchronization &amp; batch QA.</p>
+          </div>
+        </div>
+
+        <!-- Microsoft Word -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-sky-700 text-white font-bold flex items-center justify-center shrink-0 text-sm">DOC</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">Microsoft Word</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Track Changes bilingual revision, legal formatting &amp; DTP prep." data-tr="Değişiklikleri İzle ile iki dilli revizyon, hukuki belge düzeni ve mizanpaj.">Track Changes bilingual revision, legal formatting &amp; DTP prep.</p>
+          </div>
+        </div>
+
+        <!-- Microsoft PowerPoint -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-orange-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">PPT</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base">MS PowerPoint</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Trade fair presentation decks, corporate brochures &amp; visual decks." data-tr="Fuar sunum dosyaları, kurumsal kataloglar ve çok dilli sunum hazırlığı.">Trade fair presentation decks, corporate brochures &amp; visual decks.</p>
+          </div>
+        </div>
+
+        <!-- Terminology & QA -->
+        <div class="p-5 rounded-2xl bg-ivory border border-slate-200/90 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-bold flex items-center justify-center shrink-0 text-sm">QA</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-base" data-en="Glossary &amp; QA Checks" data-tr="Terimce &amp; Kalite Kontrol">Glossary &amp; QA Checks</h3>
+            <p class="text-xs text-slate-600 mt-1" data-en="Bilingual glossary curation, consistency checks &amp; NDA data hygiene." data-tr="İki dilli terim listesi oluşturma, tutarlılık denetimi ve NDA veri güvenliği.">Bilingual glossary curation, consistency checks &amp; NDA data hygiene.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. CONTACT & QUOTE REQUEST FORM (İLETİŞİM & TEKLİF)       -->
+  <!-- ========================================================= -->
+  <section id="contact" class="py-16 sm:py-24 bg-navy-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Left 5 Cols: Direct Contact Info & Profiles -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400" data-en="05 / Contact &amp; Project Inquiries" data-tr="05 / İletişim &amp; Proje Talepleri">05 / Contact &amp; Project Inquiries</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white" data-en="Request a Translation or Interpreting Quote" data-tr="Çeviri veya Sözlü Tercümanlık Teklifi Alın">
+            Request a Translation or Interpreting Quote
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="Whether you need a certified-style legal translation, MTPE post-editing, or an on-site trilingual interpreter for an upcoming exhibition in Türkiye, send your project details for a prompt response." data-tr="İster hukuki belge çevirisi, ister MTPE son okuma, ister Türkiye'deki uluslararası fuarlar için üç dilli ardıl tercümanlık ihtiyacınız olsun; hızlı geri dönüş için proje detaylarınızı iletebilirsiniz.">
+            Whether you need a certified-style legal translation, MTPE post-editing, or an on-site trilingual interpreter for an upcoming exhibition in Türkiye, send your project details for a prompt response.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Direct Email Card -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-navy-900 border border-navy-800">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-400">Direct Email</span>
+                  <a href="mailto:suhadsankari@gmail.com" class="text-sm font-semibold text-white hover:text-gold-400 transition">suhadsankari@gmail.com</a>
+                </div>
+              </div>
+              <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-gold-400 transition">
+                <span id="copy-label" data-en="Copy" data-tr="Kopyala">Copy</span>
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-navy-900 border border-navy-800">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-400" data-en="Base Location" data-tr="Konum">Base Location</span>
+                <span class="text-sm font-semibold text-white">İzmir, Türkiye (Available Nationwide &amp; Remote)</span>
+              </div>
+            </div>
+
+            <!-- LinkedIn & ProZ Buttons -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:opacity-95 text-white text-xs font-semibold transition">
+                <span>LinkedIn Profile</span>
+                <span>&#8599;</span>
+              </a>
+              <button onclick="openCvModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold border border-navy-700 transition">
+                <span data-en="View Full CV Summary" data-tr="Tam CV Özetini Gör">View Full CV Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Working Quote Request Form -->
+        <div class="lg:col-span-7">
+          <form id="quote-form" onsubmit="handleFormSubmit(event)" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="font-serif font-bold text-2xl text-navy-900" data-en="Project &amp; Quote Inquiry Form" data-tr="Proje &amp; Teklif Talep Formu">Project &amp; Quote Inquiry Form</h3>
+              <p class="text-xs text-slate-500 mt-1" data-en="All inquiries are treated under strict confidentiality." data-tr="Tüm talepler gizlilik ilkesi kapsamında değerlendirilir.">All inquiries are treated under strict confidentiality.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-en="Full Name / Organization *" data-tr="Ad Soyad / Kurum *">Full Name / Organization *</label>
+                <input id="sender-name" type="text" required placeholder="e.g., Ahmet Yılmaz / Global LSP" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-en="Email Address *" data-tr="E-posta Adresi *">Email Address *</label>
+                <input id="sender-email" type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="lang-pair" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-en="Language Combination" data-tr="Dil Çifti">Language Combination</label>
+                <select id="lang-pair" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-navy-900">
+                  <option value="EN <> TR">English &harr; Turkish (EN &harr; TR)</option>
+                  <option value="EN <> AR">English &harr; Arabic (EN &harr; AR)</option>
+                  <option value="AR <> TR">Arabic &harr; Turkish (AR &harr; TR)</option>
+                  <option value="Trilingual">Trilingual (AR / TR / EN)</option>
+                </select>
+              </div>
+              <div>
+                <label for="service-type" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-en="Service Type" data-tr="Hizmet Türü">Service Type</label>
+                <select id="service-type" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-navy-900">
+                  <option value="Written Translation">Written Translation / Localization</option>
+                  <option value="Legal Translation">Legal Document Translation</option>
+                  <option value="MTPE">MTPE / Proofreading (TEP)</option>
+                  <option value="Interpreting">Consecutive / Trade Fair Interpreting</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="project-details" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-en="Estimated Word Count, Deadline &amp; Project Notes *" data-tr="Tahmini Kelime Sayısı, Teslim Tarihi &amp; Proje Notları *">Estimated Word Count, Deadline &amp; Project Notes *</label>
+              <textarea id="project-details" rows="4" required placeholder="Describe your source domain, approximate word count or event dates, and preferred CAT tool..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-navy-900"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-md transition">
+              <span data-en="Send Inquiry &amp; Request Quote" data-tr="Talebi Gönder &amp; Teklif İste">Send Inquiry &amp; Request Quote</span>
+            </button>
+
+            <!-- Instant Confirmation Message Box (No alert() used) -->
+            <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+              <p class="font-bold" data-en="Thank you! Your inquiry has been recorded." data-tr="Teşekkürler! Talebiniz başarıyla alındı.">Thank you! Your inquiry has been recorded.</p>
+              <p id="form-feedback-detail" class="text-xs text-emerald-700 mt-1"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-navy-950 border-t border-navy-900 text-slate-400 py-8 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 Suhad Sankari &mdash; Trilingual Translator &amp; Interpreter (AR / TR / EN). All rights reserved.</p>
+      <p class="text-slate-500">IMT 4111 Digital Translation Portfolio &bull; İzmir, Türkiye</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE CV & EXPERIENCE TIMELINE MODAL                -->
+  <!-- ========================================================= -->
+  <div id="cv-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-navy-900 text-white px-6 py-5 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-serif font-bold text-xl">Suhad Sankari &mdash; Curriculum Vitae</h3>
+          <p class="text-xs text-gold-400">İzmir, Türkiye &bull; suhadsankari@gmail.com</p>
+        </div>
+        <button onclick="closeCvModal()" aria-label="Close CV Modal" class="p-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 transition">
+          &#10005;
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-8 space-y-6 text-sm text-slate-700">
+        <!-- Education & Internship -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-3">Education &amp; Legal Internship</h4>
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-ivory border border-slate-200/80">
+              <div class="flex flex-wrap justify-between font-bold text-navy-900">
+                <span>Bachelor Degree &mdash; Translation and Interpretation</span>
+                <span class="text-xs text-slate-500">22/06/2023 &ndash; Current</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Dokuz Eylül University, İzmir, Türkiye (EQF Level 6)</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-ivory border border-slate-200/80">
+              <div class="flex flex-wrap justify-between font-bold text-navy-900">
+                <span>Legal Translation Internship &mdash; Baylan Hukuk Bürosu</span>
+                <span class="text-xs text-slate-500">01/07/2026 &ndash; 30/07/2026</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Istanbul, Türkiye &bull; Legal terminology, contracts, and trilingual legal documentation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work & Interpreting Timeline -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-3">Interpreting &amp; Teaching Experience</h4>
+          <ul class="space-y-2.5 border-l-2 border-gold-500 pl-4">
+            <li>
+              <span class="font-bold text-navy-900">Part-Time English Teacher &mdash; AKD</span>
+              <span class="block text-xs text-slate-500">16/11/2024 &ndash; Current &bull; İzmir, Türkiye</span>
+            </li>
+            <li>
+              <span class="font-bold text-navy-900">Consecutive Interpreter &mdash; İzmir Bridal Week</span>
+              <span class="block text-xs text-slate-500">24/11/2026 &ndash; 26/11/2026 &bull; İzmir, Türkiye</span>
+            </li>
+            <li>
+              <span class="font-bold text-navy-900">Consecutive Interpreter &mdash; Marble İzmir Fair</span>
+              <span class="block text-xs text-slate-500">14/04/2026 &ndash; 17/04/2026 &amp; 09/04/2025 &ndash; 12/04/2025 &bull; İzmir, Türkiye</span>
+            </li>
+            <li>
+              <span class="font-bold text-navy-900">Consecutive Interpreter &mdash; IF Wedding Fashion İzmir</span>
+              <span class="block text-xs text-slate-500">20/01/2026 &ndash; 23/01/2026 &bull; İzmir, Türkiye</span>
+            </li>
+            <li>
+              <span class="font-bold text-navy-900">Consecutive Interpreter &mdash; Growtech Antalya</span>
+              <span class="block text-xs text-slate-500">20/11/2024 &ndash; 23/11/2024 &amp; 22/11/2023 &ndash; 25/11/2023 &bull; Antalya, Türkiye</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Academic Conferences -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-2">Conferences &amp; Seminars</h4>
+          <div class="p-3.5 rounded-xl bg-ivory border border-slate-200/80 text-xs">
+            <span class="font-bold text-navy-900">2026 Dokuz Eylül University Graduate Conference on Translation Studies</span>
+            <span class="block text-slate-500 mt-0.5">07/05/2026 &ndash; 08/05/2026 &bull; İzmir, Türkiye</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: LANGUAGE TOGGLE, FILTERS, MODAL & FORM        -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Bilingual EN / TR Switcher
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEn = document.getElementById('btn-en');
+      const btnTr = document.getElementById('btn-tr');
+
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white shadow-sm transition';
+        btnTr.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-navy-900 transition';
+      } else {
+        btnTr.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white shadow-sm transition';
+        btnEn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-700 hover:text-navy-900 transition';
+      }
+
+      // Update all elements with data-en and data-tr attributes
+      document.querySelectorAll('[data-en][data-tr]').forEach((el) => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    // 2. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // 3. Portfolio Sample Filtering
+    function filterSamples(category) {
+      const cards = document.querySelectorAll('#portfolio article[data-category]');
+      const tabs = ['all', 'medical', 'legal'];
+
+      tabs.forEach((tab) => {
+        const btn = document.getElementById(`filter-${tab}`);
+        if (tab === category) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-navy-900 transition';
+        }
+      });
+
+      cards.forEach((card) => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Toggle Terminology Notes in Portfolio Samples
+    function toggleNotes(id) {
+      const panel = document.getElementById(id);
+      const icon = document.getElementById(`${id}-icon`);
+      panel.classList.toggle('hidden');
+      if (panel.classList.contains('hidden')) {
+        icon.innerHTML = currentLang === 'en' ? 'Show +' : 'Göster +';
+      } else {
+        icon.innerHTML = currentLang === 'en' ? 'Hide &minus;' : 'Gizle &minus;';
+      }
+    }
+
+    // 5. CV Modal Controls
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.getElementById('cv-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'cv-modal') closeCvModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCvModal();
+    });
+
+    // 6. Copy Email Helper (using execCommand fallback for iFrame safety)
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'suhadsankari@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-label');
+      label.textContent = currentLang === 'en' ? 'Copied!' : 'Kopyalandı!';
+      setTimeout(() => {
+        label.textContent = currentLang === 'en' ? 'Copy' : 'Kopyala';
+      }, 2000);
+    }
+
+    // 7. Quote Form Submission Handler (No alert() used)
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const pair = document.getElementById('lang-pair').value;
+      const service = document.getElementById('service-type').value;
+
+      const feedback = document.getElementById('form-feedback');
+      const detail = document.getElementById('form-feedback-detail');
+
+      detail.textContent = currentLang === 'en'
+        ? `Inquiry from ${name} (${pair} • ${service}) is ready. You can also reach Suhad directly at suhadsankari@gmail.com.`
+        : `${name} (${pair} • ${service}) için talebiniz hazırlandı. Doğrudan suhadsankari@gmail.com adresinden de ulaşabilirsiniz.`;
+
+      feedback.classList.remove('hidden');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
